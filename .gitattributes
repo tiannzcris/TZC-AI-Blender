@@ -1,0 +1,17 @@
+# Text: LF sa repo (gumagana sa Windows at sa ibang agents)
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.exr binary
+*.hdr binary
+*.glb binary
+*.fbx binary
+*.ttf binary
+*.otf binary

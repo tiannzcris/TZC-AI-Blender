@@ -1,0 +1,14 @@
+{
+  "_README": "Bigkas para sa fil-PH voices (Edge at Azure). Key = salita sa script (eksakto, case-sensitive); value = paano ito babasahin (Tagalog spelling, may gitling). Hindi ito ginagamit sa ElevenLabs. Pang-project na bigkas: <Project>/pronunciation.json. Pakinggan muna: uv run tools/tts/tts.py say \"E-LIKAS\" --out <Project>/audio/test.mp3",
+  "E-LIKAS": "I-LIKAS",
+  "IDSC": "ay-di-es-si",
+  "Blender": "blen-der",
+  "AI": "ey-ay",
+  "app": "ap",
+  "online": "on-layn",
+  "website": "web-sayt",
+  "download": "dawn-lowd",
+  "click": "klik",
+  "evacuation": "i-ba-kyu-wey-syon",
+  "evacuation center": "i-ba-kyu-wey-syon sen-ter"
+}

@@ -1,0 +1,67 @@
+# ── Video at audio (malaki at puwedeng may mukha o pangalan ng tao) ──
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+
+# Raw footage at references (read-only, hindi ia-upload)
+**/Clips-Recording/
+**/tiktok-reference-video/
+
+# Generated output kada project
+**/renders/
+**/screenshots/
+**/audio/
+# ...pero panatilihin ang mga walang lamang folder ng template
+!_template/renders/
+!_template/screenshots/
+!_template/audio/
+_template/renders/*
+_template/screenshots/*
+_template/audio/*
+!_template/renders/.gitkeep
+!_template/screenshots/.gitkeep
+!_template/audio/.gitkeep
+
+# ── Blender ──
+*.blend1
+*.blend2
+*.blend@
+*.crash.txt
+# Ang .blend na lampas 50 MB: huwag i-commit (binabantayan ng tools/check.py)
+
+# ── Secrets ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519*
+*deploy_ed25519*
+
+# ── Caches ──
+__pycache__/
+*.py[cod]
+.venv/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.cache/
+*.tmp
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Lokal na settings ng mga agent
+.claude/settings.local.json
+.claude/*.local.*
