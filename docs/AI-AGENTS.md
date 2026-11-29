@@ -28,6 +28,12 @@ Default na koneksyon: `BLENDER_HOST=localhost`, `BLENDER_PORT=9876`.
 ---
 
 ### Claude Code
+**Naka-configure na ito sa repo:** ang `.mcp.json` sa root (project scope, naka-commit) ay may `blender` server na may `DISABLE_TELEMETRY=true`. Gumagana ito saanmang PC i-clone, at kahit sa subfolder buksan ang Claude Code (na-test: root at `E-LIKAS-Video/`). Hindi nito ginagalaw ang config ng account.
+1. Buksan ang `claude` sa folder na ito. Sa unang beses, **i-approve** ang `blender` server (o `/mcp` sa loob ng Claude Code).
+2. `claude mcp get blender` → dapat `Scope: Project config` at hindi na "Pending approval".
+3. Kung na-reject mo: `claude mcp reset-project-choices`, tapos buksan ulit ang `claude`.
+
+Alternatibo (hindi ginagamit dito), para sa sariling PC:
 ```bash
 claude mcp add -s user --env DISABLE_TELEMETRY=true --transport stdio blender -- uvx --python 3.12 mcp-for-blender
 claude mcp list            # dapat "blender: ... ✔ Connected" (kapag bukas ang Blender at naka-Start ang server)

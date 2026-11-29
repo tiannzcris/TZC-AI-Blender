@@ -43,7 +43,7 @@ Dalawang bahagi: ang **addon** sa loob ng Blender, at ang **MCP server** na pina
    ```
    Kung manual: i-download ang `addon.py` mula sa <https://github.com/ahujasid/mcp-for-blender>. Sa Blender: **Edit → Preferences → Add-ons → Install…** (o i-drag ang file), tapos i-enable ang **"Interface: MCP for Blender"**. Sa addon preferences, i-uncheck ang telemetry consent.
 2. **Simulan sa Blender:** sa 3D Viewport, pindutin ang **N** → tab na **MCP for Blender** → **Start MCP Server**. Port 9876 sa localhost.
-3. **Idagdag sa AI agent:** tingnan ang [AI-AGENTS.md](AI-AGENTS.md).
+3. **Idagdag sa AI agent:** sa Claude Code, naka-configure na ito sa `.mcp.json` (i-approve lang sa unang bukas ng `claude`). Para sa ibang agents: tingnan ang [AI-AGENTS.md](AI-AGENTS.md).
 4. Check: `uv run --python 3.12 tools/check.py` (Blender MCP addon, port 9876, at agent configs).
 
 Mga tala:

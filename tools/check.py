@@ -103,10 +103,18 @@ def check_blender(env: dict[str, str]) -> Path | None:
 
 
 def check_ffmpeg() -> None:
+    local = Path(os.environ.get("LOCALAPPDATA", HOME / "AppData/Local"))
     for tool in ("ffmpeg", "ffprobe"):
         code, out = run([tool, "-version"])
         if code == 0:
             add("ok", tool, out.splitlines()[0][:80])
+            continue
+        # Bagong winget install: nasa disk na pero luma pa ang PATH ng terminal na ito
+        hit = next(iter(local.glob(f"Microsoft/WinGet/Packages/Gyan.FFmpeg*/*/bin/{tool}.exe")), None)
+        if hit:
+            code, out = run([str(hit), "-version"])
+            add("warn", tool, f"{out.splitlines()[0][:60] if code == 0 else 'naka-install'}, pero wala pa sa PATH ng "
+                              "terminal na ito: isara at buksan ulit ang terminal / VS Code")
         else:
             add("fail", tool, "wala. Install: winget install --id Gyan.FFmpeg -e   (tingnan ang docs/SETUP.md)")
 
@@ -249,8 +257,8 @@ def main() -> int:
         print(f"{icon[st]} {item.ljust(width)}  {detail}")
     fails = sum(1 for r in results if r[0] == "fail")
     warns = sum(1 for r in results if r[0] == "warn")
-    print(f"\n{'✅ Handa na.' if not fails else f'❌ {fails} kulang'}"
-          f"{f', ⚠️  {warns} babala' if warns else ''}. Install instructions: docs/SETUP.md, docs/AI-AGENTS.md")
+    print(f"\n{'✅ Handa na' if not fails else f'❌ {fails} kulang'}"
+          f"{f' (⚠️  {warns} babala)' if warns else ''}. Install instructions: docs/SETUP.md, docs/AI-AGENTS.md")
     return 1 if fails else 0
 
 
